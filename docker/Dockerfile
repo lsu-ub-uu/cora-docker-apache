@@ -1,4 +1,4 @@
-ARG APACHE_VERSION=2
+ARG APACHE_VERSION=2.4.71
 FROM httpd:${APACHE_VERSION} AS build
 
 RUN apt-get update && \
