@@ -1,18 +1,21 @@
 ARG APACHE_VERSION=2.4.71
 FROM httpd:${APACHE_VERSION} AS build
 
-RUN apt-get update && \
-    apt-get install -y \
+RUN apt update && \
+    apt install -y \
 	libapache2-mod-shib 
 	
 FROM httpd:${APACHE_VERSION}
 COPY --from=build /usr/lib/apache2/modules/mod_shib.so /usr/local/apache2/modules/
 
-RUN apt-get update && \
-    apt-get install -y \
+# "apt upgrade -y" is included in order to fix (secadv_20261130)
+RUN apt update && \
+    apt install -y \
 	supervisor \
 	shibboleth-sp-utils \
 	nano \
+	less\
+	&& apt upgrade -y \
 	&& rm -rf /var/lib/apt/lists/*
 
 COPY files/shibboleth/* /etc/shibboleth/ 
